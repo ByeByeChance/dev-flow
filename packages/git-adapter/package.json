@@ -1,0 +1,20 @@
+{
+  "name": "git-adapter",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Git platform adapter — webhook parsing and REST API",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src/",
+    "test": "echo 'git-adapter: no tests yet'"
+  },
+  "dependencies": {
+    "contracts": "workspace:*"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.0"
+  }
+}

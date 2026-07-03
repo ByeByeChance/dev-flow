@@ -1,0 +1,20 @@
+{
+  "name": "report",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Report renderer — NotifyCard, Markdown, and HTML rendering",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src/",
+    "test": "echo 'report: no tests yet'"
+  },
+  "dependencies": {
+    "contracts": "workspace:*"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.0"
+  }
+}
