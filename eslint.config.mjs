@@ -61,8 +61,7 @@ export default tseslint.config(
             // contracts — leaf node, cannot depend on any other package
             {
               target: './packages/contracts/**',
-              from: './packages/*/**',
-              except: ['./packages/contracts/**'],
+              from: `./packages/{${nonContractPackages.join(',')}}/**`,
               message: 'contracts is a leaf package and must not import from any other package',
             },
 
