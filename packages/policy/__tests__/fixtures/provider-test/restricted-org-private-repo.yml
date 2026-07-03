@@ -1,0 +1,14 @@
+repo: restricted-org/private-repo
+
+paths:
+  feat->dev:
+    reviewers:
+      - private-lead
+
+commands:
+  '#deploy': feat->prod
+
+actors:
+  - private-lead
+  - admin
+allowAllActors: false

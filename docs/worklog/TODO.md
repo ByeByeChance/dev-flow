@@ -3,7 +3,7 @@
 > 全局待办视图。开工认领（标 🚧 进行中）、收工勾选（✅）。
 > 详细进度见 `docs/design/05-落地路线.md`，每日明细见 `docs/worklog/daily/`。
 
-最后更新：2026-07-03（Phase 0 基础搭建完成，进入 Phase 1）
+最后更新：2026-07-03（Phase 1.1 policy 完成，进入 Phase 1.2 shadow）
 
 ---
 
@@ -42,7 +42,7 @@
 ### Phase 1 · 核心流水线闭环（按构建顺序）
 
 - [ ] 1.0 `contracts` — 全量 DTO + Port 接口 + 领域异常 + 领域事件
-- [ ] 1.1 `policy` — YamlPolicyProvider + 硬上限第一道兜底
+- [x] 1.1 `policy` — YamlPolicyProvider + 硬上限第一道兜底
 - [ ] 1.2 `shadow` — GitShadowRunner（本地 bare 镜像 merge 模拟）
 - [ ] 1.3 `review` — AIReviewProvider（LLM 抽象 + 降级 + 安全收敛）
 - [ ] 1.4 `git-adapter` — Git 平台 Webhook 解析 + REST API 封装（硬上限第二道兜底）
@@ -90,4 +90,4 @@
 
 1. 读 `CLAUDE.md` + 本文件 + 最近 `daily/` 日志
 2. 确认当前阶段：Phase 1
-3. 下一步动作：Phase 1.0 — contracts 全量 DTO + Port 接口 + 领域异常 + 领域事件
+3. 下一步动作：Phase 1.2 — shadow (影子合并引擎)

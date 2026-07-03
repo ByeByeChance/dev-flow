@@ -1,0 +1,77 @@
+defaults:
+  tier: standard
+  scoreGate: 70
+  onBelowGate: force_human
+  autoMerge:
+    enabled: false
+    gates:
+      requireNoConflict: true
+      requireScore: true
+      requireNotDegraded: true
+      requirePredecessorMerged: true
+  reviewers: []
+  slaMinutes: 120
+  notifyChannels:
+    - dingtalk_card
+
+paths:
+  feat->dev:
+    tier: light
+    scoreGate: 60
+    onBelowGate: notify_only
+    autoMerge:
+      enabled: true
+      gates:
+        requireNoConflict: true
+        requireScore: false
+        requireNotDegraded: false
+        requirePredecessorMerged: false
+    slaMinutes:
+    notifyChannels:
+      - dingtalk_card
+
+  feat->test:
+    tier: standard
+    scoreGate: 70
+    onBelowGate: force_human
+    autoMerge:
+      enabled: false
+      gates:
+        requireNoConflict: true
+        requireScore: true
+        requireNotDegraded: true
+        requirePredecessorMerged: true
+    slaMinutes: 60
+    notifyChannels:
+      - dingtalk_card
+
+  feat->prod:
+    tier: strict
+    scoreGate: 85
+    onBelowGate: reject
+    autoMerge:
+      enabled: false
+      gates:
+        requireNoConflict: true
+        requireScore: true
+        requireNotDegraded: true
+        requirePredecessorMerged: true
+    reviewers: []
+    slaMinutes: 30
+    notifyChannels:
+      - dingtalk_card
+
+  prod->master:
+    tier: archive
+    scoreGate: 0
+    onBelowGate: notify_only
+    autoMerge:
+      enabled: false
+      gates:
+        requireNoConflict: true
+        requireScore: false
+        requireNotDegraded: false
+        requirePredecessorMerged: true
+    slaMinutes:
+    notifyChannels:
+      - dingtalk_card

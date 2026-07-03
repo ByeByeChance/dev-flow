@@ -1,0 +1,31 @@
+repo: frontend/web-app
+description: 'Frontend web application — stricter quality gates'
+
+paths:
+  feat->dev:
+    scoreGate: 70
+    reviewers:
+      - frontend-lead
+      - frontend-reviewer-1
+
+  feat->test:
+    autoMerge:
+      enabled: true
+      gates:
+        minScore: 85
+
+  feat->prod:
+    reviewers:
+      - frontend-lead
+      - frontend-reviewer-1
+      - architect
+
+commands:
+  '#merge-dev': feat->dev
+  '#merge-test': feat->test
+  '#deploy': feat->prod
+
+actors:
+  - frontend-lead
+  - architect
+allowAllActors: false

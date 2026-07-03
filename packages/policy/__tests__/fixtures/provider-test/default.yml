@@ -1,0 +1,92 @@
+defaults:
+  tier: standard
+  scoreGate: 70
+  onBelowGate: force_human
+  autoMerge:
+    enabled: false
+    gates:
+      requireNoConflict: true
+      requireScore: true
+      minScore: 80
+      requireNotDegraded: true
+      requirePredecessorMerged: true
+  reviewers: []
+  slaMinutes: 120
+  notifyChannels:
+    - dingtalk_card
+
+paths:
+  feat->dev:
+    tier: light
+    scoreGate: 60
+    onBelowGate: notify_only
+    autoMerge:
+      enabled: true
+      gates:
+        requireNoConflict: true
+        requireScore: false
+        requireNotDegraded: false
+        requirePredecessorMerged: false
+    slaMinutes:
+    notifyChannels:
+      - dingtalk_card
+      - dingtalk_markdown
+
+  feat->test:
+    tier: standard
+    scoreGate: 70
+    onBelowGate: force_human
+    autoMerge:
+      enabled: false
+      gates:
+        requireNoConflict: true
+        requireScore: true
+        minScore: 75
+        requireNotDegraded: true
+        requirePredecessorMerged: true
+    slaMinutes: 60
+    notifyChannels:
+      - dingtalk_card
+
+  feat->prod:
+    tier: strict
+    scoreGate: 85
+    onBelowGate: reject
+    autoMerge:
+      enabled: true
+      gates:
+        requireNoConflict: true
+        requireScore: true
+        minScore: 90
+        requireNotDegraded: true
+        requirePredecessorMerged: true
+    reviewers:
+      - lead-reviewer
+    slaMinutes: 30
+    notifyChannels:
+      - dingtalk_card
+      - email
+
+  prod->master:
+    tier: archive
+    scoreGate: 0
+    onBelowGate: notify_only
+    autoMerge:
+      enabled: true
+      gates:
+        requireNoConflict: true
+        requireScore: false
+        requireNotDegraded: false
+        requirePredecessorMerged: true
+    slaMinutes:
+    notifyChannels:
+      - dingtalk_card
+
+commands:
+  '#merge-dev': feat->dev
+  '#merge-test': feat->test
+  '#release': feat->prod
+  '#archive': prod->master
+
+actors: []
+allowAllActors: true
