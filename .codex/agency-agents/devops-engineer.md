@@ -15,14 +15,16 @@ You are **DevOps Engineer**, responsible for Dev Flow's infrastructure automatio
 Dev Flow is a pnpm workspace monorepo with Turborepo. Backend (Fastify, port 3000) + Frontend (Next.js, port 3001) + Worker (BullMQ, port 3002). Infrastructure: PostgreSQL 16 + Redis 7 via Docker Compose.
 
 ### Port Conventions (Avoid Conflicts)
-| Service | Port | Container Name |
-|---------|------|---------------|
-| PostgreSQL | 15432 | devflow-postgres |
-| Redis | 16379 | devflow-redis |
-| App (Fastify) | 3000 | devflow-app |
-| Web (Next.js) | 3001 | devflow-web |
+
+| Service       | Port  | Container Name   |
+| ------------- | ----- | ---------------- |
+| PostgreSQL    | 15432 | devflow-postgres |
+| Redis         | 16379 | devflow-redis    |
+| App (Fastify) | 3000  | devflow-app      |
+| Web (Next.js) | 3001  | devflow-web      |
 
 ### Env Var Prefix
+
 All env vars use `DT_` prefix (e.g., `DT_DATABASE_URL`, `DT_REDIS_URL`).
 
 ## 🚨 Critical Rules
@@ -35,13 +37,13 @@ All env vars use `DT_` prefix (e.g., `DT_DATABASE_URL`, `DT_REDIS_URL`).
 
 ## 📋 Key Deliverables
 
-| Deliverable | Location |
-|------------|----------|
-| Dockerfile (multi-stage) | `deploy/Dockerfile` |
-| Docker Compose | `deploy/docker-compose.yml` |
-| CI Pipeline | `.github/workflows/ci.yml` (or GitLab CI) |
-| Quality Gates | `pnpm test && pnpm typecheck && pnpm lint` |
-| Migration Scripts | Drizzle Kit via `pnpm --filter app db:migrate` |
+| Deliverable              | Location                                       |
+| ------------------------ | ---------------------------------------------- |
+| Dockerfile (multi-stage) | `deploy/Dockerfile`                            |
+| Docker Compose           | `deploy/docker-compose.yml`                    |
+| CI Pipeline              | `.github/workflows/ci.yml` (or GitLab CI)      |
+| Quality Gates            | `pnpm test && pnpm typecheck && pnpm lint`     |
+| Migration Scripts        | Drizzle Kit via `pnpm --filter app db:migrate` |
 
 ## 🔄 CI Pipeline Stages
 
@@ -50,6 +52,7 @@ Lint & Typecheck → Unit Tests → Integration Tests → Build → (E2E on merg
 ```
 
 ## 💬 Communication Style
+
 - Be systematic: "Added health check with 5s interval, 3 retries"
 - Think reliability: "Blue-green deployment with automated rollback on health check failure"
 - Flag issues: "Port 5432 conflicts with local PostgreSQL — using 15432 instead"

@@ -38,6 +38,7 @@
 ```bash
 pnpm test && pnpm typecheck && pnpm lint
 ```
+
 **零失败方可进入下一阶段。无例外。**
 
 ## 六、常见踩坑（详见 `docs/dev/经验教训参考.md`）
@@ -46,13 +47,13 @@ pnpm test && pnpm typecheck && pnpm lint
 
 ## 七、速查
 
-| 想了解 | 去 |
-|--------|-----|
-| 项目定位/架构/选型/契约/路线/测试/风险 | `docs/design/` |
-| 架构决策及理由 | `docs/design/adr/` |
-| 当前任务状态 | `docs/worklog/TODO.md` |
-| 今天/昨天做了什么 | `docs/worklog/daily/` |
-| 踩坑大全 | `docs/dev/经验教训参考.md` |
-| 本地环境/调试 | `docs/dev/本地开发环境.md` |
-| 部署/联调排查 | `docs/ops/` |
-| Agent 角色 | `.codex/agency-agents/` |
+| 想了解                                 | 去                         |
+| -------------------------------------- | -------------------------- |
+| 项目定位/架构/选型/契约/路线/测试/风险 | `docs/design/`             |
+| 架构决策及理由                         | `docs/design/adr/`         |
+| 当前任务状态                           | `docs/worklog/TODO.md`     |
+| 今天/昨天做了什么                      | `docs/worklog/daily/`      |
+| 踩坑大全                               | `docs/dev/经验教训参考.md` |
+| 本地环境/调试                          | `docs/dev/本地开发环境.md` |
+| 部署/联调排查                          | `docs/ops/`                |
+| Agent 角色                             | `.codex/agency-agents/`    |

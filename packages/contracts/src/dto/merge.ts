@@ -1,18 +1,9 @@
 import { z } from 'zod';
 
-export const MergePathSchema = z.enum([
-  'feat->dev',
-  'feat->test',
-  'feat->prod',
-  'prod->master',
-]);
+export const MergePathSchema = z.enum(['feat->dev', 'feat->test', 'feat->prod', 'prod->master']);
 export type MergePath = z.infer<typeof MergePathSchema>;
 
-export const TriggerKindSchema = z.enum([
-  'gitlab_mr',
-  'dingtalk_approval',
-  'dingtalk_command',
-]);
+export const TriggerKindSchema = z.enum(['gitlab_mr', 'dingtalk_approval', 'dingtalk_command']);
 export type TriggerKind = z.infer<typeof TriggerKindSchema>;
 
 export const MergeIntentSchema = z.object({

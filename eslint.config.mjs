@@ -37,7 +37,10 @@ export default tseslint.config(
 
     settings: {
       'import/resolver': {
-        typescript: true,
+        typescript: {
+          alwaysTryTypes: true,
+          project: './tsconfig.base.json',
+        },
         node: true,
       },
     },
@@ -60,8 +63,7 @@ export default tseslint.config(
               target: './packages/contracts/**',
               from: './packages/*/**',
               except: ['./packages/contracts/**'],
-              message:
-                'contracts is a leaf package and must not import from any other package',
+              message: 'contracts is a leaf package and must not import from any other package',
             },
 
             // Non-contracts packages — each can import contracts but NOT
@@ -86,20 +88,13 @@ export default tseslint.config(
   {
     files: ['**/*.ts', '**/*.tsx'],
     rules: {
-      '@typescript-eslint/no-unused-vars': [
-        'error',
-        { argsIgnorePattern: '^_' },
-      ],
+      '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_' }],
     },
   },
 
   // ---- Relaxed rules for config / script files ------------------------------
   {
-    files: [
-      '**/*.config.{ts,mjs,js}',
-      '**/scripts/**',
-      '**/vitest.workspace.ts',
-    ],
+    files: ['**/*.config.{ts,mjs,js}', '**/scripts/**', '**/vitest.workspace.ts'],
     rules: {
       'import/no-restricted-paths': 'off',
     },

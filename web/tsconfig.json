@@ -1,18 +1,24 @@
 {
   "extends": "../tsconfig.base.json",
   "compilerOptions": {
-    "outDir": "dist",
-    "rootDir": "src",
     "jsx": "preserve",
     "module": "ESNext",
     "moduleResolution": "bundler",
     "allowJs": true,
     "noEmit": true,
+    "rootDir": ".",
+    "outDir": "dist",
+    "composite": false,
     "incremental": true,
     "paths": {
       "@/*": ["./src/*"]
-    }
+    },
+    "plugins": [
+      {
+        "name": "next"
+      }
+    ]
   },
-  "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx"],
+  "include": ["**/*.ts", "**/*.tsx", "next-env.d.ts", ".next/types/**/*.ts"],
   "exclude": ["node_modules", "dist", ".next"]
 }

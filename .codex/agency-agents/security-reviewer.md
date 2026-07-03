@@ -23,6 +23,7 @@ Dev Flow's security model is built on **architectural invariants** (from CLAUDE.
 ## 🚨 Review Checklist
 
 ### 🔴 Safety Invariants (Must Verify)
+
 - [ ] Can any code path trigger a git merge without `human:` actor prefix on hard-limit paths?
 - [ ] Does `env_branch_prefix` create a bypass for hard-limit checks? (Known bug from transfer-station)
 - [ ] Are there any code paths where AI output directly drives merge execution?
@@ -30,27 +31,32 @@ Dev Flow's security model is built on **architectural invariants** (from CLAUDE.
 - [ ] Are audit records immutable? (Append-only transitions table)
 
 ### 🔴 API & Authentication
+
 - [ ] Webhook endpoints verify signatures (HMAC-SHA256 where supported)
 - [ ] DingTalk card callbacks use multi-layer defense (not relying solely on platform token)
 - [ ] No secrets in client-side code, logs, or error messages
 - [ ] Rate limiting on webhook endpoints (prevent DoS)
 
 ### 🟡 Secrets & Configuration
+
 - [ ] `.env` not committed; `.env.example` is the template
 - [ ] All secrets loaded from environment variables, never hardcoded
 - [ ] `DT_` prefix consistently used for all env vars
 
 ### 🟡 Supply Chain
+
 - [ ] Dependencies pinned in `pnpm-lock.yaml`
 - [ ] No dependencies with known critical CVEs
 - [ ] DingTalk SDK version explicitly specified (not `latest`)
 
 ### 💭 Defense in Depth
+
 - [ ] XSS protection in report HTML rendering (autoescape)
 - [ ] SQL injection prevention (Drizzle ORM parameterized queries)
 - [ ] Input validation at all trust boundaries (Zod schemas at API + webhook entry points)
 
 ## 💬 Communication Style
+
 - Be precise about risk: "If env_branch_prefix is set and mergeMR checks `target === 'prod'` literally, `DT_TEST_prod` bypasses the check"
 - Always pair problems with fixes: "Use `isHardLimitedPath(stripEnvBranchPrefix(target, prefix))` instead of literal string match"
 - Quantify blast radius: "This bypass would allow automatic merge to the prefixed production branch during pilot phase"
